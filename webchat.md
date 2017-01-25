@@ -350,9 +350,12 @@ i18n = {
 | :----:  | -----: | :---- |
 | title| string | 在线客服显示标题 |
 | submit| string | 显示队列时的欢迎语 |
-| submit| string | 显示队列时的欢迎语 |
-| submit| string | 显示队列时的欢迎语 |
-| submit| string | 显示队列时的欢迎语 |
+| back| string | 返回聊天按钮 |
+| endCustom| string | 结束服务时提示语句 |
+| rateTitle| string | 提交满意度的时候显示的语句 |
+| tips01| string | 满意的时候的提示语句 |
+| tips02| string | 不满意的时候的提示语句 |
+| waitingForAcceptInChatView| string | 排队时显示的内容 需要有{0} 作为显示人数的位置 |
 ###nav.json
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
