@@ -1,6 +1,11 @@
 
 #网聊标准版本说明文档
 ![](http://www.elitecrm.com/images/logo-elitecrm.png)    1/22/2017 2:45:10 PM 
+**对于网聊的标准版本的的答题规则是js—skin分离 ，对于网聊的不熟以后是由试试同学来自己修改配置来实现使用网聊的什么模块，在标准版本的standard版本中会包含大部分客户需要的样式的功能，如果没有在通过客户的要求情况来定， 对于网聊的配置主要是有四个文件进行修改：**
+1. applicationContext.xml 文件 (webchat\WEB-INF)
+2. gateWay.json 文件 (webchat\jsp\standard\mobile)
+3. i18n.zh_CN.js 和 i18n.en_US.js 文件 (webchat\jsp\standard\resource)
+4. nav.json 文件 (webchat\jsp\standard\resource)
 ###application
 ***
 	  <!-- 标准版本 网聊模块以及接口配置文件 -->
@@ -36,10 +41,10 @@
 ### 关于微信属性配置说明
 | 属性名称     | 属性类型    |  备注				|
 | :----:      | -----:     | :----  |
-| appid       |   Stirng   |  设备名称 pc ,mobile 默认为--pc--	|
-| secret      |   Stirng   |  设备名称 pc ,mobile 默认为--pc--  |
-| grant_type  |   Stirng   |  设备名称 pc ,mobile 默认为--pc--  |
-| urlAddress  |   Stirng   |  设备名称 pc ,mobile 默认为--pc--  |
+| appid       |   Stirng   |  它的解释为：application identification 开发者凭证|
+| secret      |   Stirng   |  https://mp.weixin.qq.com/wiki  |
+| grant_type  |   Stirng   |  https://mp.weixin.qq.com/wiki  |
+| urlAddress  |   Stirng   |  微信的调用获取access_token 和 openid 接口地址  |
 ###config.js
 ***
 ###i18n文件
