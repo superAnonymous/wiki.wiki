@@ -215,6 +215,7 @@ config= {
 
 ###i18n文件
 *** 
+主要为配置页面显示信息的，可以找到相对应的显示属性进行修改：
 ```javascript
 i18n = {
 	scripts : {
@@ -292,7 +293,71 @@ i18n = {
 	}
 }
 ```
+######scripts
+| 属性名称 | 属性类型 | 备注 |
+| :----:  | -----: | :---- |
+| sendAttachment | string | 发送附件 |
+| rating         | string | 满意度评价 |
+| capture        | string | 截图 |
+| maxInputLengthExceeded | string | 超过最大允许输入字数 |
+| me             | string | 我 |
+| lemei          | string | 微格 |
+| needInputComments | string | 请输入备注内容 |
+| needSelectRatings| string | 请选择满意度 |
+| commitSuccessful| string | 提交成功 |
+| newMsg        | string | 新消息 |
+| plsCheck      | string | 请查看 |
+######common
+| 属性名称 | 属性类型 | 备注 |
+| :----:  | -----: | :---- |
+| afkAlert| string | 发送akf消息的时候的语句配置 |
+| queueWelcome| string | 显示队列时的欢迎语 |
+######page
+| 属性名称 | 属性类型 | 备注 |
+| :----:  | -----: | :---- |
+| title| string | 浏览器标签位置显示的文字 |
+| queueWelcome| string | 显示队列时的欢迎语 |
+| send| string | 发送按钮 |
+| enterSend| string | 选择使用 enter 发送 |
+| ctrlEnterSend| string | 按Ctrl＋Enter键发送消息，Enter换行 |
+| endChat| string | 结束服务按钮语句 |
+| backChat| string | 返回到聊天界面 |
+| wordsCountHint| string | 字数限制 |
+| rating| string | 满意度 |
+| pleaseRate| string | 满意度欢迎语 |
+| submit| string | 提交语句 |
+| sad| string | 不满意的时候提示语句 |
+| happy| string | 满意的时候提示语句 |
+| ratingFailed| string | 评论失败 |
+| chattingOver| string | 聊天结束 |
+| hotOPone| string | 热线电话 |
+| maxWrite| string | 字数限制 |
+| headTitle| string | 人工客服标题 |
+| headTitle_robot| string | 智能客服标题 |
+| workTime | string | 工作时间显示 |
+| changeModule| string | 切换人工客服按钮 |
+| chatTime_robot| string | 机器人聊天时间|
+| robot_tip | string | 智能客服显示标题 |
+| chatTime| string | 聊天时间 |
+| waitingForAcceptInChatView| string | 排队时显示的内容 需要有{0} 作为显示人数的位置 |
+| RobotWelcomeTip| string | 机器人状态欢迎语句 |
+| leaveMsgTip| string | 留言地址 |
+| mainTitle| string | 满意度标题 |
+| navTitle| string | 没有超时的时候显示的内容 |
+| timeoutTip| string | 超时的时候满意度显示的内容 |
+######mobile
+| 属性名称 | 属性类型 | 备注 |
+| :----:  | -----: | :---- |
+| title| string | 在线客服显示标题 |
+| submit| string | 显示队列时的欢迎语 |
+| submit| string | 显示队列时的欢迎语 |
+| submit| string | 显示队列时的欢迎语 |
+| submit| string | 显示队列时的欢迎语 |
 ###nav.json
+| 属性名称 | 属性类型 | 备注 |
+| :----:  | -----: | :---- |
+| afkAlert| string | 发送akf消息的时候的语句配置 |
+| queueWelcome| string | 显示队列时的欢迎语 |
 ***
 ```javascript
 [{
