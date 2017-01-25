@@ -178,7 +178,8 @@ config= {
 		         'emoticons', 'sendAttachment', 'link',  'rating'
 				],
 		rating : true
-}```
+}
+```
 
 ### 对象解释：
 | 对象名称 | 对象属性类型 | 备注 |
