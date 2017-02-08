@@ -39,8 +39,7 @@
 | mobileRateModule   |   Stirng   |  手机端的的满意度弹框样式具体的样式包含在“standard\mobile\rateModule” 下面，可以按照不同的需求填写不同的样式，具体效果在最后面查看  |
 | sendToGateWayPage  |   Stirng   |  是否显示手机端的队列列表页面，如果想显示就用true，反之用false  |
 | queue              |   int      |  如果客户的队列只是一个的话就写在这个地方如果在参数中带有队列的参数那么在这个地方配置的队列自动的失效  |
-| autoSwitchRobotMode|   Stirng   |             true:先进入机器人模式，如果没有设置机器人模式直接进入聊天
-           fasle：点击人工客服之后切换到聊天模式 |
+| autoSwitchRobotMode|   Stirng   |             true:先进入机器人模式，如果没有设置机器人模式直接进入聊天 fasle：点击人工客服之后切换到聊天模式 |
 ### 关于微信属性配置说明
 | 属性名称     | 属性类型    |  备注				|
 | :----:      | -----:     | :----  |
