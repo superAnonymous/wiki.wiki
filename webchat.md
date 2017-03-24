@@ -26,7 +26,14 @@ System.out.println("获取到参数2:"+request.getParameter("openid"));
 在console中就会打印出数据： 获取到参数1:111
 获取到参数2:demo
 ------参数已经接收到。
-
+| 属性名称	     | 属性类型       |  备注  			      |
+| :----:   	| -----:  	| :----  			     |
+| queue       	|    string   |  队列名称，如果为空或者不带此参数默认的为配置文件中的队列
+| device       	|    string   |  设备名称 pc ,mobile 默认为--pc--  比如说：参数为--userid=111&queue=2&device=mobile&openid=demo 四个参数 其中必传参数为queue和device ，userid和openid为自己接口需要传递的参数那么，出现的效果就会是在接口代码中--
+System.out.println("获取到参数1:"+request.getParameter("userid"));
+System.out.println("获取到参数2:"+request.getParameter("openid"));
+在console中就会打印出数据： 获取到参数1:111
+获取到参数2:demo
 
 ###applicationContext.xml
 ***
