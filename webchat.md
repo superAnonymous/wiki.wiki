@@ -16,6 +16,7 @@
 使用方式 ： 客户的回调地址或者是微信原生的回调地址+?url=http://localhost:8080/EliteWebChat/weChatAuthorServlet
 
 普通地址 ：http://localhost:8080/EliteWebChat/jsp/standard/interfacePools.jsp?queue=2&device=pc&接口所需要的参数
+
 ###参数解释
 
 queue ：队列名称，如果为空或者不带此参数默认的为配置文件中的队列
