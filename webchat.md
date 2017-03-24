@@ -9,6 +9,25 @@
 3. i18n.zh_CN.js 和 i18n.en_US.js 文件 (webchat\jsp\standard\resource)
 4. nav.json 文件 (webchat\jsp\standard\resource)
 
+###调用地址
+
+微信接口回调地址：http://localhost:8080/EliteWebChat/weChatAuthorServlet
+
+使用方式 ： 客户的回调地址或者是微信原生的回调地址+?url=http://localhost:8080/EliteWebChat/weChatAuthorServlet
+
+普通地址 ：http://localhost:8080/EliteWebChat/jsp/standard/interfacePools.jsp?queue=2&device=pc&接口所需要的参数
+###参数解释
+
+queue ：队列名称，如果为空或者不带此参数默认的为配置文件中的队列
+device ：设备名称 pc ,mobile 默认为--pc-- 
+比如说：参数为--userid=111&queue=2&device=mobile&openid=demo 四个参数 其中必传参数为queue和device ，userid和openid为自己接口需要传递的参数那么，出现的效果就会是在接口代码中--
+System.out.println("获取到参数1:"+request.getParameter("userid"));
+System.out.println("获取到参数2:"+request.getParameter("openid"));
+在console中就会打印出数据： 获取到参数1:111
+获取到参数2:demo
+------参数已经接收到。
+
+
 ###applicationContext.xml
 ***
 	  <!-- 标准版本 网聊模块以及接口配置文件 -->
