@@ -212,6 +212,8 @@ config= {
 | showLeaveQuestion| object | 是否再座席忙或者不在登陆时间内显示留言连接，show ： true 为显示留言   false为不显示，url : 留言页面名称， otherUrl : 是用来跳转不是本系统内的留言地址 |
 | queue| object | use : true 在进入系统的时候不是直接跳转到客服座席端，而是显示坐席的列表，点击或者是输入相匹配的数字才能进入对应的客服，arr : 为数组模式 请按照实例修改  |
 | headLink| arrary| 针对维也纳的需求 切换到维也纳界面查看效果，在pc端的head上显示链接内容 |
+| quesLink| arrary| 针对加载页面显示问题列表的配置的需求 |
+| nomalNoticeMsgTimes| int|  0 为没有限制， 大于0的数值就表示 “由于其他用户丢失，结束当前会话” 显示的次数 |
 
 ### page对象解释(PC端功能配置)：
 | 对象名称 | 对象属性类型 | 备注 |
