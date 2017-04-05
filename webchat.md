@@ -75,7 +75,7 @@ config= {
 				isValue : false,
 				url : 'jsp/standard/resource/marquee.json'
 			},
-			endChatToRate : true,
+			endChatToRate : 1, //0 结束之后转满意度，1 先转满意度 在满意度中结束，2 不转满意度直接结束
 			maxRateTimes : 1,//设置最大的满意度提示次数，如果是[0]就会是不限制次数，其他的为限制次数
 			showLeaveQuestion : {//是否再座席忙或者不在登陆时间内显示留言连接
 				show : false,//true 为显示留言   false为不显示
@@ -207,7 +207,7 @@ config= {
 | :----:  | -----: | :---- |
 | rightModuleDateface | object | inUse 配置为true使用， url为接口地址 或者是json文件的地址 |
 | marquee             | object | isValue 配置为true使用,  url为接口地址 或者是json文件的地址|
-| endChatToRate       | boolean| true 聊天结束跳转到满意度界面， false 不显示满意度 |
+| endChatToRate       | int| 0 结束之后转满意度，1 先转满意度 在满意度中结束，2 不转满意度直接结束 |
 | maxRateTimes| int | 设置最大的满意度提示次数，如果是[0]就会是不限制次数，其他的为限制次数 |
 | showLeaveQuestion| object | 是否再座席忙或者不在登陆时间内显示留言连接，show ： true 为显示留言   false为不显示，url : 留言页面名称， otherUrl : 是用来跳转不是本系统内的留言地址 |
 | queue| object | use : true 在进入系统的时候不是直接跳转到客服座席端，而是显示坐席的列表，点击或者是输入相匹配的数字才能进入对应的客服，arr : 为数组模式 请按照实例修改  |
