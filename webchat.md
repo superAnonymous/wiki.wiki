@@ -118,21 +118,21 @@ config= {
 			click : true
 		        }, 
 			headLink : [{
-						linkhref : 'http://www.wyn88.com',
-						linkClass : 'home'
-						}, {
-						linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
-						linkClass : 'reserve'
-						}, {
-						linkhref : 'http://www.wyn88.com/member/userinfo.html',
-						linkClass : 'vipquery'
-						}, {
-						linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
-						linkClass : 'discount'
-						}, {
-						linkhref : 'http://www.wyn88.com/join/joinwyn.html',
-						linkClass : 'join'
-						}]
+				linkhref : 'http://www.wyn88.com',
+				linkClass : 'home'
+			}, {
+				linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+				linkClass : 'reserve'
+			}, {
+				linkhref : 'http://www.wyn88.com/member/userinfo.html',
+				linkClass : 'vipquery'
+			}, {
+				linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+				linkClass : 'discount'
+			}, {
+			   linkhref : 'http://www.wyn88.com/join/joinwyn.html',
+			   linkClass : 'join'
+		        }]
 		},
                 quesLink : [{
 			linkhref : 'http://www.wyn88.com',
