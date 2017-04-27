@@ -83,41 +83,40 @@ config= {
 				otherUrl : 'http://400chat.dahuatech.com/lyb/index.jsp'//是用来跳转不是本系统内的留言地址
 			},
 			queue : {
-				use : false,
-				arr : [{
-						queueId : 1,
-						name : '队列列表1'
-					}, {
-						queueId : 1,
-						name : '队列列表2'
-					}, {
-						queueId : 1,
-						name : '队列列表3'
-					},  {
-						queueId : 1,
-						name : '队列列表4'
-					},  {
-						queueId : 1,
-						name : '队列列表5'
-					},  {
-						queueId : 1,
-						name : '队列列表6'
-					},  {
-						queueId : 1,
-						name : '队列列表7'
-					},  {
-						queueId : 2,
-						name : '队列列表8'
-					},  {
-						queueId : 2,
-						name : '队列列表9'
-					},  {
-						queueId : 2,
-						name : '队列列表10'
-					} ],
-				num : true,
-				click : true
-			},
+			arr : [{
+				queueId : 1,
+				name : '队列列表1'
+			}, {
+				queueId : 1,
+				name : '队列列表2'
+			}, {
+				queueId : 1,
+				name : '队列列表3'
+			},  {
+				queueId : 1,
+				name : '队列列表4'
+			},  {
+				queueId : 1,
+				name : '队列列表5'
+			},  {
+				queueId : 1,
+				name : '队列列表6'
+			},  {
+				queueId : 1,
+				name : '队列列表7'
+			},  {
+				queueId : 2,
+				name : '队列列表8'
+			},  {
+				queueId : 2,
+				name : '队列列表9'
+			},  {
+				queueId : 2,
+				name : '队列列表10'
+			} ],
+			num : true,
+			click : true
+		        }, 
 			headLink : [{
 						linkhref : 'http://www.wyn88.com',
 						linkClass : 'home'
@@ -135,6 +134,38 @@ config= {
 						linkClass : 'join'
 						}]
 		},
+                quesLink : [{
+			linkhref : 'http://www.wyn88.com',
+			linkText : '充值未到账（如话费/点卡等），怎么办?'
+		}, {
+			linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+			linkText : '充值未到账（如话费/点卡等），怎么办?'
+		}, {
+			linkhref : 'http://www.wyn88.com/member/userinfo.html',
+			linkText : '充值未到账（如话费/点卡等），怎么办?'
+		}, {
+			linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+			linkText : '充值未到账（如话费/点卡等），怎么办?'
+		}, {
+			linkhref : 'http://www.wyn88.com/join/joinwyn.html',
+			linkText : '充值未到账（如话费/点卡等），怎么办?'
+		}],
+		margueeImg : [{
+		      "imgUrl":"jsp/standard/theme/1919/img/1.jpg",
+		      "url":"http://www.runoob.com"
+		    },
+		    {
+		      "imgUrl":"jsp/standard/theme/1919/img/2.jpg",
+		      "url":"http://www.google.com"
+		    },
+		    {
+		      "imgUrl":"jsp/standard/theme/1919/img/4.jpg",
+		      "url":"http://www.google.com"
+		    },
+		    {
+		      "imgUrl":"jsp/standard/theme/1919/img/3.jpg",
+		      "url":"http://www.weibo.com"
+		    }],
 		page : {
 			endTurnPage : true,
 			endUrl : "http://www.baidu.com"
@@ -210,9 +241,10 @@ config= {
 | endChatToRate       | int| 0 结束之后转满意度，1 先转满意度 在满意度中结束，2 不转满意度直接结束 |
 | maxRateTimes| int | 设置最大的满意度提示次数，如果是[0]就会是不限制次数，其他的为限制次数 |
 | showLeaveQuestion| object | 是否再座席忙或者不在登陆时间内显示留言连接，show ： true 为显示留言   false为不显示，url : 留言页面名称， otherUrl : 是用来跳转不是本系统内的留言地址 |
-| queue| object | use : true 在进入系统的时候不是直接跳转到客服座席端，而是显示坐席的列表，点击或者是输入相匹配的数字才能进入对应的客服，arr : 为数组模式 请按照实例修改  |
+| queue| object | 有queue对象数据的时候在进入系统的时候不是直接跳转到客服座席端，而是显示坐席的列表，点击或者是输入相匹配的数字才能进入对应的客服，arr : 为数组模式 请按照实例修改  |
 | headLink| arrary| 针对维也纳的需求 切换到维也纳界面查看效果，在pc端的head上显示链接内容 |
 | quesLink| arrary| 针对加载页面显示问题列表的配置的需求 |
+| margueeImg| arrary| 针对加载页面右下角的轮播图片配置的需求 |
 | nomalNoticeMsgTimes| int|  0 为没有限制， 大于0的数值就表示 “由于其他用户丢失，结束当前会话” 显示的次数 |
 
 ### page对象解释(PC端功能配置)：
