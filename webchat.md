@@ -1,15 +1,31 @@
 
-#网聊标准版本说明文档
-![](http://www.elitecrm.com/images/logo-elitecrm.png)    1/22/2017 2:45:10 PM 
+# 网聊标准版本说明文档
+![](http://www.elitecrm.com/images/logo-elitecrm.png)    05/11/2017
 
-对于网聊的标准版本的的答题规则是js—skin分离 ，对于网聊的不熟以后是由试试同学来自己修改配置来实现使用网聊的什么模块，在标准版本的standard版本中会包含大部分客户需要的样式的功能，如果没有在通过客户的要求情况来定， 对于网聊的配置主要是有四个文件进行修改：
+ 对于网聊的标准版本的的答题规则是js—skin分离 ，网聊的部署以后是由实施同学来自己修改配置来实现使用网聊的什么模块，在标准版本的standard版本中会包含大部分客户需要的样式的功能，如果没有在通过客户的要求情况来定， 对于网聊的配置主要是有四个文件进行修改：
 
-1. applicationContext.xml 文件 (webchat\WEB-INF)
-2. gateWay.json 文件 (webchat\jsp\standard\mobile)
-3. i18n.zh_CN.js 和 i18n.en_US.js 文件 (webchat\jsp\standard\resource)
-4. nav.json 文件 (webchat\jsp\standard\resource)
 
-###调用地址
+1. 修改web-inf/struts-config.xml
+2. applicationContext.xml 文件 (webchat\WEB-INF)
+3. gateWay.json 文件 (webchat\jsp\standard\mobile)
+4. i18n.zh_CN.js 和 i18n.en_US.js 文件 (webchat\jsp\standard\resource)
+5. nav.json 文件 (webchat\jsp\standard\resource)
+***
+
+### 配置客户端
+配置客户端的现实地址，修改web-inf/struts-config.xml 文件中的：
+
+		<action path="/clientLogin" type="net.sf.liveSupport.struts.action.ClientLoginAction" name="loginForm" scope="request" validate="false">
+			<forward name="successClient" path="/jsp/standard/clientChat.jsp"/>
+			<forward name="failureClient" path="/WEB-INF/jsp/client/clientLogin.jsp"/>
+		</action>
+		<action path="/mobileClientLogin" type="net.sf.liveSupport.struts.action.ClientLoginAction"	name="loginForm" scope="request" validate="false">
+			<forward name="successClient" path="/jsp/standard/mobile/mobileClient.jsp"/>
+			<forward name="failureClient" path="/WEB-INF/jsp/client/mobileClientLogin.jsp"/>
+		</action>
+
+***
+### 调用地址
 
 微信接口回调地址：http://localhost:8080/EliteWebChat/weChatAuthorServlet
 
@@ -17,14 +33,16 @@
 
 普通地址 ：http://localhost:8080/EliteWebChat/jsp/standard/interfacePools.jsp?queue=2&device=pc&接口所需要的参数
 
-###参数解释
+***
+### 参数解释
 
 | 属性名称	     | 属性类型       |  备注  			      |
 | :----:   	| -----:  	| :----  			     |
 | queue       	|    string   |  队列名称，如果为空或者不带此参数默认的为配置文件中的队列
 | device       	|    string   |  设备名称 pc ,mobile 默认为--pc--  比如说：参数为-- userid=111&queue=2&device=mobile&openid=demo 四个参数 其中必传参数为queue和device ，userid 和openid为自己接口需要传递的参数那么，出现的效果就会是在接口代码中-- System.out.println("获取到参数1:"+request.getParameter("userid"));System.out.println("获取到参数2:"+request.getParameter("openid")); 在console中就会打印出数据： 获取到参数1:111, 获取到参数2:demo
 
-###applicationContext.xml
+***
+### applicationContext.xml
 ***
 	  <!-- 标准版本 网聊模块以及接口配置文件 -->
 	  <bean id="standardConfig"
@@ -42,8 +60,11 @@
 	   		<property name="secret"><value>fd8321b30b1f1d48fbe17664effd18e9</value></property>
 	   		<property name="grant_type"><value>authorization_code</value></property>
 	   		<property name="urlAddress"><value>http://localhost:8080/weixinAgent/wxAgentServlet</value></property>
+				<!-- 通过微信appid和appsecret获取到微信的token的时候第三方接口的配置地址 -->
+				<property name="tokenUrl" value="http://localhost:8080/weixinAgent/wxAgentServlet"></property>
 	   </bean>
-                    
+
+***
 ### 属性说明
 | 属性名称	     | 属性类型       |  备注  			      |
 | :----:   	| -----:  	| :----  			     |
@@ -55,22 +76,38 @@
 | sendToGateWayPage  |   Stirng   |  是否显示手机端的队列列表页面，如果想显示就用true，反之用false  |
 | queue              |   int      |  如果客户的队列只是一个的话就写在这个地方如果在参数中带有队列的参数那么在这个地方配置的队列自动的失效  |
 | autoSwitchRobotMode|   Stirng   |             true:先进入机器人模式，如果没有设置机器人模式直接进入聊天 fasle：点击人工客服之后切换到聊天模式 |
+
 ### 关于微信属性配置说明
-| 属性名称     | 属性类型    |  备注				|
-| :----:      | -----:     | :----  |
-| appid       |   Stirng   |  它的解释为：application identification 开发者凭证|
-| secret      |   Stirng   |  https://mp.weixin.qq.com/wiki  |
-| grant_type  |   Stirng   |  https://mp.weixin.qq.com/wiki  |
-| urlAddress  |   Stirng   |  微信的调用获取access_token 和 openid 接口地址  |
-###config.js
+| 属性名称     | 属性类型  			  |  备注				|
+| :----:      | -----:   			  | :----  |
+| appid       |   Stirng  			|  它的解释为：application identification 开发者凭证|
+| secret      |   Stirng  			|  https://mp.weixin.qq.com/wiki  |
+| grant_type  |   Stirng   			|  https://mp.weixin.qq.com/wiki  |
+| urlAddress  |   Stirng   			|  微信的调用获取access_token 和 openid 接口地址  |
+| tokenUrl  |   Stirng   				|  通过微信appid和appsecret获取到微信的token的时候第三方接口的配置地址  返回的结果要求：失败 ———— "{\"result\": 0, \"message\": \"success\", \"value\": \"\"}" ， 成功 —————"{\"result\": 1, \"message\": \"success\", \"value\": {\"token\": \"" + result1 + "\", \"expires_in\": 0}  }"  |
+
+### config.js
 ***
 ```javascript
 config= {
 		common : {
 			rightModuleDateface : {
 				inUse : true,
-				url : 'jsp/standard/resource/nav.json'
+				url : 'jsp/standard/resource/1919.json'
 			},
+			endChatToRate : 1,  			//0 结束之后转满意度，1 先转满意度 在满意度中结束，2 不转满意度直接结束
+			nomalNoticeMsgTimes : 3, 		//0 为没有限制， 大于0的数值就表示 “由于其他用户丢失，结束当前会话” 显示的次数
+			maxRateTimes : 1, 				//设置最大的满意度提示次数，如果是[0]就会是不限制次数，其他的为限制次数
+			robotEngine: 1,   				//0 为默认的使用知识库km作为机器人搜索， 1  为微票的使用yibot作为搜索工具
+			robotUrl: "http://localhost/webchat/jsp/standard/mobile/robot.jsp?type=1",  // robotEngine 不是默认的引擎时候填写调用接口
+			showLeaveQuestion : {  			//是否再座席忙或者不在登陆时间内显示留言连接
+				show : false,				//true 为显示留言   false为不显示
+				url : 'leaveMessage.jsp',	//留言页面名称
+//				otherUrl : 'http:			//localhost/webchat/jsp/standard/questtionMessage/leaveMessage.jsp'//是用来跳转不是本系统内的留言地址
+				otherUrl : ''				//是用来跳转不是本系统内的留言地址
+			}
+			},
+			showDescription : "http://localhost/webchat/jsp/standard/resource/proDescription.json",
 			marquee: {
 				isValue : false,
 				url : 'jsp/standard/resource/marquee.json'
@@ -116,7 +153,7 @@ config= {
 			} ],
 			num : true,
 			click : true
-		        }, 
+		        },
 			headLink : [{
 				linkhref : 'http://www.wyn88.com',
 				linkClass : 'home'
@@ -134,35 +171,32 @@ config= {
 			   linkClass : 'join'
 		        }]
 		},
-                quesLink : [{
-			linkhref : 'http://www.wyn88.com',
-			linkText : '充值未到账（如话费/点卡等），怎么办?'
-		}, {
-			linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
-			linkText : '充值未到账（如话费/点卡等），怎么办?'
-		}, {
-			linkhref : 'http://www.wyn88.com/member/userinfo.html',
-			linkText : '充值未到账（如话费/点卡等），怎么办?'
-		}, {
-			linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
-			linkText : '充值未到账（如话费/点卡等），怎么办?'
-		}, {
-			linkhref : 'http://www.wyn88.com/join/joinwyn.html',
-			linkText : '充值未到账（如话费/点卡等），怎么办?'
-		}],
+    quesLink : [{
+								linkhref : 'http://www.wyn88.com',
+								linkText : '充值未到账（如话费/点卡等），怎么办?'
+							}, {
+								linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+								linkText : '充值未到账（如话费/点卡等），怎么办?'
+							}, {
+								linkhref : 'http://www.wyn88.com/member/userinfo.html',
+								linkText : '充值未到账（如话费/点卡等），怎么办?'
+							}, {
+								linkhref : 'http://www.wyn88.com/hotel/promotionlist.html',
+								linkText : '充值未到账（如话费/点卡等），怎么办?'
+							}, {
+								linkhref : 'http://www.wyn88.com/join/joinwyn.html',
+								linkText : '充值未到账（如话费/点卡等），怎么办?'
+							}],
 		margueeImg : [{
 		      "imgUrl":"jsp/standard/theme/1919/img/1.jpg",
 		      "url":"http://www.runoob.com"
-		    },
-		    {
+		    }, {
 		      "imgUrl":"jsp/standard/theme/1919/img/2.jpg",
 		      "url":"http://www.google.com"
-		    },
-		    {
+		    }, {
 		      "imgUrl":"jsp/standard/theme/1919/img/4.jpg",
 		      "url":"http://www.google.com"
-		    },
-		    {
+		    }, {
 		      "imgUrl":"jsp/standard/theme/1919/img/3.jpg",
 		      "url":"http://www.weibo.com"
 		    }],
@@ -202,8 +236,8 @@ config= {
 			            	imgUrl : '/webchat/jsp/standard/theme/1919/mobile/images/question.png',
 			            	isShow : true
 			            }],
-            calculagraph : true,//手机端是否显示计时器功能 true:显示时间，false:不显示时间            
-            showHisChating : 1,//配置显示历史内容的配置信息，如果是 0 表示默认加载的时候不加载显示历史，如果是 >0 的数据表示为内容为默认在加载页面的时候显示聊天次数的内容的会话次数,如果数据为 9999 那么表示显示全部的聊天历史内容         
+            calculagraph : true,//手机端是否显示计时器功能 true:显示时间，false:不显示时间
+            showHisChating : 1,//配置显示历史内容的配置信息，如果是 0 表示默认加载的时候不加载显示历史，如果是 >0 的数据表示为内容为默认在加载页面的时候显示聊天次数的内容的会话次数,如果数据为 9999 那么表示显示全部的聊天历史内容
 			endUrl : {
 				backToHis : false,//当参数为true endToUrl配置的地址表示失效
 				endToUrl : "http://www.baidu.com" //表示为网聊结束需要跳转的地址
@@ -239,13 +273,15 @@ config= {
 | rightModuleDateface | object | inUse 配置为true使用， url为接口地址 或者是json文件的地址 |
 | marquee             | object | isValue 配置为true使用,  url为接口地址 或者是json文件的地址|
 | endChatToRate       | int| 0 结束之后转满意度，1 先转满意度 在满意度中结束，2 不转满意度直接结束 |
+| nomalNoticeMsgTimes | int| 0 为没有限制， 大于0的数值就表示 “由于其他用户丢失，结束当前会话” 显示的次数 |
 | maxRateTimes| int | 设置最大的满意度提示次数，如果是[0]就会是不限制次数，其他的为限制次数 |
+| robotEngine| int | 0 为默认的使用知识库km作为机器人搜索， 1  为微票的使用yibot作为搜索工具 |
+| robotUrl| String |robotEngine 不是默认的引擎时候填写调用接口 |
 | showLeaveQuestion| object | 是否再座席忙或者不在登陆时间内显示留言连接，show ： true 为显示留言   false为不显示，url : 留言页面名称， otherUrl : 是用来跳转不是本系统内的留言地址 |
 | queue| object | 有queue对象数据的时候在进入系统的时候不是直接跳转到客服座席端，而是显示坐席的列表，点击或者是输入相匹配的数字才能进入对应的客服，arr : 为数组模式 请按照实例修改  |
 | headLink| arrary| 针对维也纳的需求 切换到维也纳界面查看效果，在pc端的head上显示链接内容 |
-| quesLink| arrary| 针对加载页面显示问题列表的配置的需求 PC端常见问题列表 |
+| quesLink| arrary & String | 针对加载页面显示问题列表的配置的需求 PC端常见问题列表， 当内容为string 的时候是json文件地址或者是返回json的接口，返回数据为 'jsp/standard/resource/questionsJson.json' 地址返回的数据格式|
 | margueeImg| arrary| 针对加载页面右下角的轮播图片配置的需求 imgUrl 为显示图片地址，url为图片点击之后跳转的页面 |
-| nomalNoticeMsgTimes| int|  0 为没有限制， 大于0的数值就表示 “由于其他用户丢失，结束当前会话” 显示的次数 |
 
 ### page对象解释(PC端功能配置)：
 | 对象名称 | 对象属性类型 | 备注 |
@@ -261,8 +297,8 @@ config= {
 | showHisChating | int | 配置显示历史内容的配置信息，如果是 0 表示默认加载的时候不加载显示历史，如果是 >0 的数据表示为内容为默认在加载页面的时候显示聊天次数的内容的会话次数,如果数据为 9999 那么表示显示全部的聊天历史内容  |
 | endUrl | object | backToHis : 当参数为true endToUrl配置的地址表示失效,endToUrl : 表示为网聊结束需要跳转的地址|
 
-###i18n文件
-*** 
+### i18n文件
+***
 主要为配置页面显示信息的，可以找到相对应的显示属性进行修改：
 ```javascript
 i18n = {
@@ -279,7 +315,7 @@ i18n = {
 		newMsg : "新消息",
 		plsCheck : "请查看"
 	},
-	
+
 	common : {
 		hours : "小时",
 		minutes : "分钟",
@@ -289,7 +325,7 @@ i18n = {
 		afkAlert : "没有登录或者太长时间没有操作!",
 		queueWelcome:'选择你所需要解决的问题队列'
 	},
-	
+
 	page : {
 		title : "过河兵人工客服",
 		send : "发送",
@@ -341,7 +377,7 @@ i18n = {
 	}
 }
 ```
-######scripts
+###### scripts
 
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
@@ -356,12 +392,14 @@ i18n = {
 | commitSuccessful| string | 提交成功 |
 | newMsg        | string | 新消息 |
 | plsCheck      | string | 请查看 |
-######common
+
+###### common
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
 | afkAlert| string | 发送akf消息的时候的语句配置 |
 | queueWelcome| string | 显示队列时的欢迎语 |
-######page
+
+###### page
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
 | title| string | 浏览器标签位置显示的文字 |
@@ -394,7 +432,8 @@ i18n = {
 | mainTitle| string | 满意度标题 |
 | navTitle| string | 没有超时的时候显示的内容 |
 | timeoutTip| string | 超时的时候满意度显示的内容 |
-######mobile
+
+###### mobile
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
 | title| string | 在线客服显示标题 |
@@ -405,7 +444,8 @@ i18n = {
 | tips01| string | 满意的时候的提示语句 |
 | tips02| string | 不满意的时候的提示语句 |
 | waitingForAcceptInChatView| string | 排队时显示的内容 需要有{0} 作为显示人数的位置 |
-###nav.json
+
+### nav.json
 | 属性名称 | 属性类型 | 备注 |
 | :----:  | -----: | :---- |
 | afkAlert| string | 发送akf消息的时候的语句配置 |
@@ -414,7 +454,7 @@ i18n = {
 ```javascript
 [{
 	title : '最新公告1',
-	type : 'horizontal',//horizontal 横向 ，vertical   竖向  
+	type : 'horizontal',//horizontal 横向 ，vertical   竖向
 	isShowImg :false,
 	menus : [
 		{
@@ -433,7 +473,7 @@ i18n = {
 			url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101911'
 		},
 		{
-			imgUrl : 'img5.png',		
+			imgUrl : 'img5.png',
 			label : '找回登陆密码',
 			url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101890'
 		}
@@ -441,7 +481,7 @@ i18n = {
 	},
 	{
 		title : '最新公告2',
-		type : 'horizontal',//horizontal 横向 ，vertical   竖向  
+		type : 'horizontal',//horizontal 横向 ，vertical   竖向
 		isShowImg :true,
 		menus : [
 			{
@@ -460,7 +500,7 @@ i18n = {
 				url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101911'
 			},
 			{
-				imgUrl : 'img5.png',		
+				imgUrl : 'img5.png',
 				label : '找回登陆密码',
 				url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101890'
 			}
@@ -468,7 +508,7 @@ i18n = {
 	},
 	{
 		title : '最新公告3',
-		type : 'horizontal',//horizontal 横向 ，vertical   竖向  
+		type : 'horizontal',//horizontal 横向 ，vertical   竖向
 		isShowImg :true,
 		menus : [
 			{
@@ -487,7 +527,7 @@ i18n = {
 				url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101911'
 			},
 			{
-				imgUrl : 'img5.png',		
+				imgUrl : 'img5.png',
 				label : '找回登陆密码',
 				url : 'http://www.qbao.com/announcement/announce-detail.htm?id=101890'
 			}
