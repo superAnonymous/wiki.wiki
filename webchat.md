@@ -103,8 +103,7 @@ config= {
 			showLeaveQuestion : {  			//是否再座席忙或者不在登陆时间内显示留言连接
 				show : false,				//true 为显示留言   false为不显示
 				url : 'leaveMessage.jsp',	//留言页面名称
-//				otherUrl : 'http:			//localhost/webchat/jsp/standard/questtionMessage/leaveMessage.jsp'//是用来跳转不是本系统内的留言地址
-				otherUrl : ''				//是用来跳转不是本系统内的留言地址
+				otherUrl : 'http:			//localhost/webchat/jsp/standard/questtionMessage/leaveMessage.jsp'//是用来跳转不是本系统内的留言地址
 			}
 			},
 			showDescription : "http://localhost/webchat/jsp/standard/resource/proDescription.json",
